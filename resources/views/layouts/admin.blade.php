@@ -67,6 +67,13 @@
                             <p>Жанры</p>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.users.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>Пользователи</p>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>

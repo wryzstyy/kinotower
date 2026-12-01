@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryFilmController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest:admin')->group(function () {
@@ -31,4 +32,10 @@ Route::middleware('auth:admin')->group(function () {
     Route::resource('films.categories', CategoryFilmController::class)
         ->only(['index', 'create', 'store', 'destroy'])
         ->names('admin.films.categories');
+
+    Route::get('/users', [UserController::class, 'index'])->name('admin.users.index');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');
+    Route::patch('/users/{user}/restore', [UserController::class, 'restore'])
+        ->withTrashed()
+        ->name('admin.users.restore');
 });
