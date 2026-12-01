@@ -55,7 +55,7 @@
                         <th>Мин.</th>
                         <th>Возраст</th>
                         <th>Ссылки</th>
-                        <th style="width: 200px">Действия</th>
+                        <th style="width: 270px">Действия</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -83,6 +83,10 @@
                                 @endif
                             </td>
                             <td>
+                                <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-info btn-sm">
+                                    Жанры
+                                </a>
+
                                 <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-warning btn-sm">
                                     Изменить
                                 </a>
