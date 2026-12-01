@@ -21,7 +21,7 @@
 
         <ul class="navbar-nav ml-auto">
             <li class="nav-item">
-                <form action="{{ url('/admin/logout') }}" method="POST">
+                <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-link nav-link">
                         <i class="fas fa-sign-out-alt"></i> Выйти
@@ -32,7 +32,7 @@
     </nav>
 
     <aside class="main-sidebar sidebar-dark-primary elevation-4">
-        <a href="{{ url('/admin') }}" class="brand-link">
+        <a href="{{ route('admin.home') }}" class="brand-link">
             <span class="brand-text font-weight-light ml-3">KinoTower</span>
         </a>
 
@@ -40,33 +40,17 @@
             <nav class="mt-2">
                 <ul class="nav nav-pills nav-sidebar flex-column">
                     <li class="nav-item">
-                        <a href="{{ url('/admin') }}" class="nav-link active">
+                        <a href="{{ route('admin.home') }}"
+                           class="nav-link {{ request()->routeIs('admin.home') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-home"></i>
                             <p>Главная</p>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-film"></i>
-                            <p>Фильмы</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-list"></i>
-                            <p>Категории</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-users"></i>
-                            <p>Пользователи</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link">
-                            <i class="nav-icon fas fa-comments"></i>
-                            <p>Отзывы</p>
+                        <a href="{{ route('admin.countries.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.countries.*') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-globe"></i>
+                            <p>Страны</p>
                         </a>
                     </li>
                 </ul>
@@ -83,6 +67,14 @@
 
         <section class="content">
             <div class="container-fluid">
+                @if (session('success'))
+                    <div class="alert alert-success">{{ session('success') }}</div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-danger">{{ session('error') }}</div>
+                @endif
+
                 @yield('content')
             </div>
         </section>
