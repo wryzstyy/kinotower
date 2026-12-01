@@ -6,6 +6,8 @@ use App\Http\Controllers\Api\CountryController;
 use App\Http\Controllers\Api\FilmController;
 use App\Http\Controllers\Api\GenderController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\UserRatingController;
+use App\Http\Controllers\Api\UserReviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -28,5 +30,15 @@ Route::prefix('v1')->group(function () {
         Route::get('/users/{user}', [UserController::class, 'show'])->whereNumber('user');
         Route::put('/users', [UserController::class, 'update']);
         Route::delete('/users', [UserController::class, 'destroy']);
+
+        Route::prefix('users/{user}')->whereNumber(['user', 'id'])->group(function () {
+            Route::get('/reviews', [UserReviewController::class, 'index']);
+            Route::post('/reviews', [UserReviewController::class, 'store']);
+            Route::delete('/reviews/{id}', [UserReviewController::class, 'destroy']);
+
+            Route::get('/ratings', [UserRatingController::class, 'index']);
+            Route::post('/ratings', [UserRatingController::class, 'store']);
+            Route::delete('/ratings/{id}', [UserRatingController::class, 'destroy']);
+        });
     });
-});
+}); 
