@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CountryController;
 use App\Http\Controllers\Api\FilmController;
 use App\Http\Controllers\Api\GenderController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -23,5 +24,9 @@ Route::prefix('v1')->group(function () {
     // закрытые эндпоинты
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/auth/signout', [AuthController::class, 'signout']);
+
+        Route::get('/users/{user}', [UserController::class, 'show'])->whereNumber('user');
+        Route::put('/users', [UserController::class, 'update']);
+        Route::delete('/users', [UserController::class, 'destroy']);
     });
 });
