@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CountryController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,4 +17,8 @@ Route::middleware('auth:admin')->group(function () {
     Route::resource('countries', CountryController::class)
         ->except('show')
         ->names('admin.countries');
+
+    Route::resource('categories', CategoryController::class)
+        ->except('show')
+        ->names('admin.categories');
 });
