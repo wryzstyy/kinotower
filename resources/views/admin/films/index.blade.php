@@ -91,6 +91,10 @@
                                     Отзывы
                                 </a>
 
+                                <a href="{{ route('admin.films.ratings', $film) }}" class="btn btn-primary btn-sm mb-1">
+                                    Оценки
+                                </a>
+
                                 <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-warning btn-sm mb-1">
                                     Изменить
                                 </a>

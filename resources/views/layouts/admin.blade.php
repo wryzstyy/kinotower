@@ -48,7 +48,7 @@
                     </li>
                     <li class="nav-item">
                         <a href="{{ route('admin.films.index') }}"
-                           class="nav-link {{ request()->routeIs('admin.films.*') && ! request()->routeIs('admin.films.reviews') ? 'active' : '' }}">
+                           class="nav-link {{ request()->routeIs('admin.films.*') && ! request()->routeIs('admin.films.reviews', 'admin.films.ratings') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-film"></i>
                             <p>Фильмы</p>
                         </a>
@@ -79,6 +79,13 @@
                            class="nav-link {{ request()->routeIs('admin.reviews.*', 'admin.films.reviews') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-comments"></i>
                             <p>Отзывы</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.ratings.index') }}"
+                           class="nav-link {{ request()->routeIs('admin.ratings.*', 'admin.films.ratings') ? 'active' : '' }}">
+                            <i class="nav-icon fas fa-star"></i>
+                            <p>Оценки</p>
                         </a>
                     </li>
                 </ul>

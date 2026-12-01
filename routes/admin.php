@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryFilmController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\RatingFilmController;
 use App\Http\Controllers\ReviewFilmController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -44,4 +45,8 @@ Route::middleware('auth:admin')->group(function () {
     Route::get('/films/{film}/reviews', [ReviewFilmController::class, 'index'])->name('admin.films.reviews');
     Route::patch('/reviews/{review}/approved', [ReviewFilmController::class, 'approved'])->name('admin.reviews.approved');
     Route::delete('/reviews/{review}', [ReviewFilmController::class, 'destroy'])->name('admin.reviews.destroy');
+
+    Route::get('/ratings', [RatingFilmController::class, 'index'])->name('admin.ratings.index');
+    Route::get('/films/{film}/ratings', [RatingFilmController::class, 'index'])->name('admin.films.ratings');
+    Route::delete('/ratings/{rating}', [RatingFilmController::class, 'destroy'])->name('admin.ratings.destroy');
 });
