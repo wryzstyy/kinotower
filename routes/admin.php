@@ -5,6 +5,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CategoryFilmController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\FilmController;
+use App\Http\Controllers\ReviewFilmController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,4 +39,9 @@ Route::middleware('auth:admin')->group(function () {
     Route::patch('/users/{user}/restore', [UserController::class, 'restore'])
         ->withTrashed()
         ->name('admin.users.restore');
+
+    Route::get('/reviews', [ReviewFilmController::class, 'index'])->name('admin.reviews.index');
+    Route::get('/films/{film}/reviews', [ReviewFilmController::class, 'index'])->name('admin.films.reviews');
+    Route::patch('/reviews/{review}/approved', [ReviewFilmController::class, 'approved'])->name('admin.reviews.approved');
+    Route::delete('/reviews/{review}', [ReviewFilmController::class, 'destroy'])->name('admin.reviews.destroy');
 });

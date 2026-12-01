@@ -55,7 +55,7 @@
                         <th>Мин.</th>
                         <th>Возраст</th>
                         <th>Ссылки</th>
-                        <th style="width: 270px">Действия</th>
+                        <th style="width: 200px">Действия</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -83,11 +83,15 @@
                                 @endif
                             </td>
                             <td>
-                                <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-info btn-sm">
+                                <a href="{{ route('admin.films.categories.index', $film) }}" class="btn btn-info btn-sm mb-1">
                                     Жанры
                                 </a>
 
-                                <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-warning btn-sm">
+                                <a href="{{ route('admin.films.reviews', $film) }}" class="btn btn-secondary btn-sm mb-1">
+                                    Отзывы
+                                </a>
+
+                                <a href="{{ route('admin.films.edit', $film) }}" class="btn btn-warning btn-sm mb-1">
                                     Изменить
                                 </a>
 
@@ -95,7 +99,7 @@
                                       class="d-inline" onsubmit="return confirm('Удалить фильм?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                                    <button type="submit" class="btn btn-danger btn-sm mb-1">Удалить</button>
                                 </form>
                             </td>
                         </tr>
